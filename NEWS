@@ -7,14 +7,25 @@
 
 -----------------------------------------------------------------------------
 
-Next version
-------------
+Version 0.60, released 6th November 2026
+----------------------------------------
+
+Steam release! See
+	https://store.steampowered.com/app/4890840/IVAN_Iter_Vehemens_ad_Necem/
 
 Changes:
-* xx
+* 3D support.
+* Mouse and controller support.
+* Diagonal directions can be entered by pressing Left/Right together with Shift/Ctrl.
+* Keyboard layout menu can be used to launch a command directly.
+* Improved implementation of outlined graphics.
+* Selecting an item in the inventory shows the item's description and lists the things
+  you could potentially do with that item.
+* Various improvements to portability.
 
 Fixes:
 * Hide Gloomy Cave again.
+* Fix some crafting crashes.
 * Fix crash when missing user data.
 * Fix polymorph conflict for sirens. Now you should be able to poly into one.
 * Rebalance archangels.
