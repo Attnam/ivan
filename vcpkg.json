@@ -1,6 +1,7 @@
 {
   "name": "ivan",
   "version-string": "0.60.0",
+  "builtin-baseline": "0ca64b4e1c70fa6d9f53b369b8f3f0843797c20c",
   "dependencies": [
     "sdl2",
     "sdl2-mixer",
