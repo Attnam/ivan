@@ -1,0 +1,12 @@
+{
+  "name": "ivan",
+  "version-string": "0.60.0",
+  "dependencies": [
+    "sdl2",
+    "sdl2-mixer",
+    "libpng",
+    "pcre2",
+    "dirent",
+    "pkgconf"
+  ]
+}

@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.5)
+cmake_minimum_required(VERSION 4.1)
 project(ivan CXX C)
 
 set(CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake")
@@ -9,13 +9,14 @@ set(PROJECT_VERSION "${VERSION_MAJOR}.${VERSION_MINOR}")
 #set(VERSION_PATCH 0)
 #set(PROJECT_VERSION "${VERSION_MAJOR}.${VERSION_MINOR}.${VERSION_PATCH}")
 
-set(CMAKE_CXX_FLAGS "-std=c++11 ${CMAKE_CXX_FLAGS}")
+set(CMAKE_CXX_FLAGS "-std=c++14 ${CMAKE_CXX_FLAGS}")
 add_definitions(-DIVAN_VERSION="${PROJECT_VERSION}" -DUSE_SDL)
 
 option(BUILD_MAC_APP "Build standalone application for MacOS" OFF)
 option(USE_HOME_FOR_STATE_DIR "Statedir will be /.ivan/ in current user's homedir" OFF)
 option(WIZARD "Enable Wizard Mode" OFF)
 option(PORTABLE_BUILD "Keep game and user data in the directory IVAN is launched from" OFF)
+option(SAVE_COMPATIBILITY "Enable Save Compatibility" OFF)
 
 if(UNIX)
   add_definitions(-DUNIX)
@@ -53,7 +54,9 @@ elseif(WIN32)
   # This is bad. To remove below defines, FeLib should switch to std::chrono and serialize time since common epoch.
   # 32 bit TIME_T has year 2038 problem. Moreover, serialized value is not portable for time_t in general.
   # Switching to std::chrono should not be hard, but it's not a topic for this pull request.
-  add_definitions(-D_USE_32BIT_TIME_T)
+  if(CMAKE_SIZEOF_VOID_P EQUAL 4)
+    add_definitions(-D_USE_32BIT_TIME_T)
+  endif()
 endif(UNIX)
 
 # In visual studio 2017, add an option to hide the console window (useful where debugging is not intended - i.e. releases)
@@ -66,8 +69,16 @@ if(WIZARD)
   add_definitions(-DWIZARD)
 endif()
 
+if(SAVE_COMPATIBILITY)
+  add_definitions(-DSAVE_COMPATIBILITY)
+endif()
+
 if(PORTABLE_BUILD)
   add_definitions(-DPORTABLE_BUILD)
+endif()
+
+if(USE_OPENDIR)
+  add_definitions(-DUSE_OPENDIR)
 endif()
 
 find_path(EXECINFO_INCLUDE_DIR NAMES execinfo.h)
