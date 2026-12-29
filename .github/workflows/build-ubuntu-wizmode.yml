@@ -1,4 +1,4 @@
-name: CMake
+name: ubuntu-wizmode
 
 on: [pull_request]
 
