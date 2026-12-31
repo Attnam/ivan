@@ -26,7 +26,7 @@ jobs:
       - name: Configure CMake (auto-installs vcpkg.json dependencies)
         run: |
           New-Item -ItemType Directory -Force -Path "$env:VCPKG_DEFAULT_BINARY_CACHE"
-          cmake --preset windows-x64-release
+          cmake --preset windows-x64-release -DVCPKG_BUILD_TYPE=release
 
       - name: Build
         run: cmake --build --preset windows-x64-release
