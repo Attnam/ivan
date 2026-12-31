@@ -1,15 +1,15 @@
 {
   "configurations": [
     {
-      "name": "x86-Release",
-      "generator": "Visual Studio 17 2022",
+      "name": "x64-Release",
+      "generator": "Visual Studio 18 2026 Win64",
       "configurationType": "Release",
       "inheritEnvironments": [
-        "msvc_x86"
+        "msvc_x64"
       ],
       "buildRoot": "${env.USERPROFILE}\\CMakeBuilds\\${workspaceHash}\\build\\${name}",
       "installRoot": "${env.USERPROFILE}\\CMakeBuilds\\${workspaceHash}\\install\\${name}",
-      "cmakeCommandArgs": "-DHAVE_CXX14=ON, -DWIZARD=ON, -DMSVC_HIDE_CONSOLE_WINDOW=ON",
+      "cmakeCommandArgs": "-DHAVE_CXX14=ON, -DWIZARD=ON, -DMSVC_HIDE_CONSOLE_WINDOW=ON, -DSAVE_COMPATIBILITY=ON, -DUSE_OPENDIR=ON, -DPORTABLE_BUILD=OFF",
       "buildCommandArgs": "",
       "ctestCommandArgs": "",
       "variables": [
